@@ -9,6 +9,26 @@ CATEGORIAS = {
     "Instaladores": [".dmg", ".pkg"]
 }
 
+def obtener_destino_disponible(carpeta_destino, nombre_archivo):
+    destino = carpeta_destino / nombre_archivo
+
+    if not destino.exists():
+        return destino
+
+    nombre = destino.stem
+    extension = destino.suffix
+    contador = 1
+
+    while destino.exists():
+        nuevo_nombre = f"{nombre}_{contador}{extension}"
+        destino = carpeta_destino / nuevo_nombre
+        contador += 1
+
+    return destino
+
+
+
+
 def organizar_archivos():
     ruta = input("Escribe la ruta de la carpeta que quieres organizar: ")
 
@@ -73,7 +93,10 @@ def organizar_archivos():
 
                 carpeta_destino = carpeta / categoria_encontrada
                 carpeta_destino.mkdir(exist_ok=True)
-                destino = carpeta_destino / archivo.name
+                destino = obtener_destino_disponible(
+                    carpeta_destino,
+                    archivo.name
+                )
                 archivo.rename(destino)
 
                 print(archivo.name, "->", categoria_encontrada)
