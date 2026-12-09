@@ -2,7 +2,7 @@
 from pathlib import Path
 
 CATEGORIAS = {
-    "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
+    "Imagenes": [".jpg",".jpeg",".png",".gif",".webp",".svg",".arw",".cr2",".cr3",".nef",".dng",".raf",".orf",".rw2"],
     "Documentos": [".pdf",".doc",".docx",".xls",".xlsx",".xlsm",".csv",".ppt",".pptx",".pages",".key",".txt",".rtf"],
     "Videos": [".mp4", ".mov", ".mkv", ".avi"],
     "Comprimidos": [".zip", ".rar", ".7z"],
@@ -22,6 +22,28 @@ SUBCATEGORIAS_DOCUMENTOS = {
     "Apple_Keynote": [".key"],
 
     "Texto": [".txt", ".rtf"]
+}
+SUBCATEGORIAS_IMAGENES = {
+    "JPG_JPEG": [".jpg", ".jpeg"],
+
+    "PNG": [".png"],
+
+    "GIF": [".gif"],
+
+    "WEBP": [".webp"],
+
+    "SVG": [".svg"],
+
+    "RAW": [
+        ".arw",
+        ".cr2",
+        ".cr3",
+        ".nef",
+        ".dng",
+        ".raf",
+        ".orf",
+        ".rw2"
+    ]
 }
 
 def obtener_destino_disponible(carpeta_destino, nombre_archivo):
@@ -119,7 +141,15 @@ def organizar_archivos():
                             break
                             
                     carpeta_destino = carpeta / "Documentos" / subcategoria_encontrada
+                elif categoria_encontrada == "Imagenes":
+                    subcategoria_encontrada = "Otras_Imagenes"
 
+                    for subcategoria, extensiones in SUBCATEGORIAS_IMAGENES.items():
+                        if extension in extensiones:
+                            subcategoria_encontrada = subcategoria
+                            break
+
+                    carpeta_destino = carpeta / "Imagenes" / subcategoria_encontrada
                 else:
                     carpeta_destino = carpeta / categoria_encontrada
 
