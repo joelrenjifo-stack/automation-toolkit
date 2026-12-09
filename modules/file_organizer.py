@@ -3,10 +3,25 @@ from pathlib import Path
 
 CATEGORIAS = {
     "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
-    "Documentos": [".pdf", ".doc", ".docx", ".txt", ".pages"],
+    "Documentos": [".pdf",".doc",".docx",".xls",".xlsx",".xlsm",".csv",".ppt",".pptx",".pages",".key",".txt",".rtf"],
     "Videos": [".mp4", ".mov", ".mkv", ".avi"],
     "Comprimidos": [".zip", ".rar", ".7z"],
     "Instaladores": [".dmg", ".pkg"]
+}
+SUBCATEGORIAS_DOCUMENTOS = {
+    "PDF": [".pdf"],
+
+    "Word": [".doc", ".docx"],
+
+    "Excel": [".xls", ".xlsx", ".xlsm", ".csv"],
+
+    "PowerPoint": [".ppt", ".pptx"],
+
+    "Apple_Pages": [".pages"],
+
+    "Apple_Keynote": [".key"],
+
+    "Texto": [".txt", ".rtf"]
 }
 
 def obtener_destino_disponible(carpeta_destino, nombre_archivo):
@@ -39,6 +54,8 @@ def organizar_archivos():
         archivos = []
         archivos_movidos = 0
         archivos_renombrados = 0
+        errores = 0
+
 
         for archivo in carpeta.iterdir():
             if archivo.is_file():
@@ -93,20 +110,42 @@ def organizar_archivos():
                         categoria_encontrada = categoria
                         break
 
-                carpeta_destino = carpeta / categoria_encontrada
-                carpeta_destino.mkdir(exist_ok=True)
+                if categoria_encontrada == "Documentos":
+                    subcategoria_encontrada = "Otros_Documentos"
+
+                    for subcategoria, extensiones in SUBCATEGORIAS_DOCUMENTOS.items():
+                        if extension in extensiones:
+                            subcategoria_encontrada = subcategoria
+                            break
+                            
+                    carpeta_destino = carpeta / "Documentos" / subcategoria_encontrada
+
+                else:
+                    carpeta_destino = carpeta / categoria_encontrada
+
+                carpeta_destino.mkdir(parents=True, exist_ok=True)
                 destino = obtener_destino_disponible(
                     carpeta_destino,
                     archivo.name
                 )
-                if destino.name != archivo.name:
-                    archivos_renombrados += 1
+                fue_renombrado = destino.name != archivo.name
 
-                archivo.rename(destino)
-                archivos_movidos += 1
-                print(archivo.name, "->", categoria_encontrada)
+                try:
+                    archivo.rename(destino)
+                    archivos_movidos += 1
+
+                    if fue_renombrado:
+                        archivos_renombrados += 1
+
+                    print(archivo.name, "->", categoria_encontrada)
+
+                except Exception as error:
+                    errores += 1
+                    print("Error al mover", archivo.name, ":", error)
+
         print("\nOrganización completada.")
         print("Archivos movidos:", archivos_movidos)
         print("Archivos renombrados por duplicado:", archivos_renombrados)
+        print("Errores:", errores)
     else:
         print("La carpeta no existe.")
