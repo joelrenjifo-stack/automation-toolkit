@@ -37,6 +37,8 @@ def organizar_archivos():
     if carpeta.exists():
         print("La carpeta existe.")
         archivos = []
+        archivos_movidos = 0
+        archivos_renombrados = 0
 
         for archivo in carpeta.iterdir():
             if archivo.is_file():
@@ -97,8 +99,14 @@ def organizar_archivos():
                     carpeta_destino,
                     archivo.name
                 )
-                archivo.rename(destino)
+                if destino.name != archivo.name:
+                    archivos_renombrados += 1
 
+                archivo.rename(destino)
+                archivos_movidos += 1
                 print(archivo.name, "->", categoria_encontrada)
+        print("\nOrganización completada.")
+        print("Archivos movidos:", archivos_movidos)
+        print("Archivos renombrados por duplicado:", archivos_renombrados)
     else:
         print("La carpeta no existe.")
