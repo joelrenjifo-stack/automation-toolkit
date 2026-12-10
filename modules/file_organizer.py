@@ -110,9 +110,10 @@ def organizar_archivos():
 
             resumen[categoria_encontrada] += 1
 
-        print("\nResumen:")
-        for categoria, cantidad in resumen.items():
-            print(categoria, ":", cantidad)
+            print("\n=== Resumen previo ===")
+
+            for categoria, cantidad in resumen.items():
+                print(f"{categoria}: {cantidad}")
 
         confirmacion = input("¿Deseas organizar estos archivos? (s/n): ").lower()
 
@@ -173,9 +174,9 @@ def organizar_archivos():
                     errores += 1
                     print("Error al mover", archivo.name, ":", error)
 
-        print("\nOrganización completada.")
+        print("\n=== Resultado ===")
         print("Archivos movidos:", archivos_movidos)
-        print("Archivos renombrados por duplicado:", archivos_renombrados)
+        print("Renombrados por duplicado:", archivos_renombrados)
         print("Errores:", errores)
     else:
         print("La carpeta no existe.")
